@@ -35,3 +35,5 @@ export const sendEmail = async ({ to, subject, html }) => {
     throw err; 
   }
 };
+
+export default sendEmail;

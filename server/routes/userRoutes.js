@@ -7,13 +7,13 @@ import {
 } from "../controllers/userController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
-import { authorize } from "../middleware/roleMiddleware.js";
+import { authorizeRoles } from "../middleware/roleMiddleware.js";
 
 const router = express.Router();
 
-router.post("/", protect, authorize("admin"), createUser);
-router.get("/", protect, authorize("admin"), getUsers);
-router.delete("/:id", protect, authorize("admin"), deleteUser);
+router.post("/", protect, authorizeRoles("admin"), createUser);
+router.get("/", protect, authorizeRoles("admin"), getUsers);
+router.delete("/:id", protect, authorizeRoles("admin"), deleteUser);
 router.put("/:id", protect, updateUser);
 
 export default router;

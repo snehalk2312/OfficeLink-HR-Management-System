@@ -1,15 +1,15 @@
 import { Link, useLocation } from "react-router-dom";
 import { usePendingLeavesCount } from "../hooks/useLeaves";
-import { 
-  LayoutDashboard, 
-  Users, 
-  ClipboardList, 
-  FileStack, 
+import {
+  LayoutDashboard,
+  Users,
+  ClipboardList,
+  FileStack,
   CalendarDays,
   ShieldCheck,
   DoorOpen,
   Vault,
-  FileBox
+  FileBox,
 } from "lucide-react";
 
 export default function Sidebar({ user }) {
@@ -19,14 +19,14 @@ export default function Sidebar({ user }) {
 
   const isActive = (path) => location.pathname === path;
 
-  const baseClass = "group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium text-sm";
+  const baseClass =
+    "group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium text-sm";
   const activeClass = "bg-indigo-600 text-white shadow-lg shadow-indigo-900/20";
-  const inactiveClass = "text-slate-400 hover:bg-slate-800 hover:text-slate-100";
+  const inactiveClass =
+    "text-slate-400 hover:bg-slate-800 hover:text-slate-100";
 
   return (
     <div className="w-64 bg-slate-950 text-white flex flex-col h-screen sticky top-0 border-r border-slate-800/50">
-      
-      {/* BRANDING */}
       <div className="p-8 mb-4">
         <div className="flex items-center gap-3">
           <div className="bg-indigo-600 p-1.5 rounded-lg shadow-lg shadow-indigo-500/20">
@@ -38,19 +38,18 @@ export default function Sidebar({ user }) {
         </div>
       </div>
 
-      {/* NAVIGATION */}
       <nav className="flex-1 px-4 space-y-2">
-        
         <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4 ml-4">
           Main Menu
         </p>
 
-        {/* ADMIN ROUTES */}
         {isAdmin && (
           <>
             <Link
               to="/admin"
-              className={`${baseClass} ${isActive("/admin") ? activeClass : inactiveClass}`}
+              className={`${baseClass} ${
+                isActive("/admin") ? activeClass : inactiveClass
+              }`}
             >
               <LayoutDashboard className="w-5 h-5" />
               Overview
@@ -58,7 +57,9 @@ export default function Sidebar({ user }) {
 
             <Link
               to="/users"
-              className={`${baseClass} ${isActive("/users") ? activeClass : inactiveClass}`}
+              className={`${baseClass} ${
+                isActive("/users") ? activeClass : inactiveClass
+              }`}
             >
               <Users className="w-5 h-5" />
               Employees
@@ -66,7 +67,9 @@ export default function Sidebar({ user }) {
 
             <Link
               to="/admin/leaves"
-              className={`${baseClass} ${isActive("/admin/leaves") ? activeClass : inactiveClass}`}
+              className={`${baseClass} ${
+                isActive("/admin/leaves") ? activeClass : inactiveClass
+              }`}
             >
               <ClipboardList className="w-5 h-5" />
               <span className="flex-1">Management</span>
@@ -77,30 +80,65 @@ export default function Sidebar({ user }) {
               )}
             </Link>
 
-            <Link 
-              to="/admin/reports" 
-              className={`${baseClass} ${isActive("/admin/reports") ? activeClass : inactiveClass}`}
+            <Link
+              to="/admin/reports"
+              className={`${baseClass} ${
+                isActive("/admin/reports") ? activeClass : inactiveClass
+              }`}
             >
               <FileStack className="w-5 h-5" />
               Leave Logs
             </Link>
 
-            <Link 
-              to="/admin/documents" 
-              className={`${baseClass} ${isActive("/admin/documents") ? activeClass : inactiveClass}`}
+            <Link
+              to="/calendar"
+              className={`${baseClass} ${
+                isActive("/calendar") ? activeClass : inactiveClass
+              }`}
+            >
+              <CalendarDays className="w-5 h-5" />
+              Office Calendar
+            </Link>
+
+            <Link
+              to="/admin/documents"
+              className={`${baseClass} ${
+                isActive("/admin/documents") ? activeClass : inactiveClass
+              }`}
             >
               <FileBox className="w-5 h-5" />
               Documents
             </Link>
+
+            <Link
+              to="/manager/tasks"
+              className={`${baseClass} ${
+                isActive("/manager/tasks") ? activeClass : inactiveClass
+              }`}
+            >
+              <ClipboardList className="w-5 h-5" />
+              Tasks
+            </Link>
+
+            <Link
+              to="/manager/task-report"
+              className={`${baseClass} ${
+                isActive("/manager/task-report") ? activeClass : inactiveClass
+              }`}
+            >
+              <FileStack className="w-5 h-5" />
+              Task Logs
+            </Link>
           </>
         )}
 
-        {/* EMPLOYEE ROUTES */}
         {!isAdmin && (
           <>
             <Link
               to="/employee"
-              className={`${baseClass} ${isActive("/employee") ? activeClass : inactiveClass}`}
+              className={`${baseClass} ${
+                isActive("/employee") ? activeClass : inactiveClass
+              }`}
             >
               <LayoutDashboard className="w-5 h-5" />
               Dashboard
@@ -108,7 +146,9 @@ export default function Sidebar({ user }) {
 
             <Link
               to="/employee/leaves"
-              className={`${baseClass} ${isActive("/employee/leaves") ? activeClass : inactiveClass}`}
+              className={`${baseClass} ${
+                isActive("/employee/leaves") ? activeClass : inactiveClass
+              }`}
             >
               <DoorOpen className="w-5 h-5" />
               My Leaves
@@ -116,15 +156,41 @@ export default function Sidebar({ user }) {
 
             <Link
               to="/employee/attendance"
-              className={`${baseClass} ${isActive("/employee/attendance") ? activeClass : inactiveClass}`}
+              className={`${baseClass} ${
+                isActive("/employee/attendance")
+                  ? activeClass
+                  : inactiveClass
+              }`}
             >
               <CalendarDays className="w-5 h-5" />
               Attendance
             </Link>
 
             <Link
+              to="/calendar"
+              className={`${baseClass} ${
+                isActive("/calendar") ? activeClass : inactiveClass
+              }`}
+            >
+              <CalendarDays className="w-5 h-5" />
+              Office Calendar
+            </Link>
+
+            <Link
+              to="/employee/tasks"
+              className={`${baseClass} ${
+                isActive("/employee/tasks") ? activeClass : inactiveClass
+              }`}
+            >
+              <ClipboardList className="w-5 h-5" />
+              Tasks
+            </Link>
+
+            <Link
               to="/employee/vault"
-              className={`${baseClass} ${isActive("/employee/vault") ? activeClass : inactiveClass}`}
+              className={`${baseClass} ${
+                isActive("/employee/vault") ? activeClass : inactiveClass
+              }`}
             >
               <Vault className="w-5 h-5" />
               Document Vault
@@ -133,17 +199,25 @@ export default function Sidebar({ user }) {
         )}
       </nav>
 
-      {/* USER CONTEXT FOOTER */}
       <div className="p-4 border-t border-slate-900 bg-slate-900/30">
         <div className="flex items-center gap-3 px-2">
           <img
-            src={user?.profilePic || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name)}&background=f1f5f9&color=475569`}
+            src={
+              user?.profilePic ||
+              `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                user?.name
+              )}&background=f1f5f9&color=475569`
+            }
             className="w-9 h-9 rounded-full object-cover border border-slate-100 shadow-sm transition-transform group-hover:scale-105"
             alt={user?.name}
           />
           <div className="flex flex-col truncate">
-            <span className="text-xs font-bold text-slate-200 truncate">{user?.name}</span>
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">{user?.role}</span>
+            <span className="text-xs font-bold text-slate-200 truncate">
+              {user?.name}
+            </span>
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">
+              {user?.role}
+            </span>
           </div>
         </div>
       </div>

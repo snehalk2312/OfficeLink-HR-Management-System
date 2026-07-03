@@ -1,8 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState, useEffect, Suspense } from "react";
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from "react-hot-toast";
 import { WifiOff } from "lucide-react";
 
+import EmployeeTasks from "./pages/EmployeeTasks";
 import Login from "./pages/Login";
 import Admin from "./pages/Admin";
 import Employee from "./pages/Employee";
@@ -13,6 +14,10 @@ import LeaveReports from "./pages/LeaveReport";
 import AttendanceHistory from "./pages/AttendanceHistory";
 import DocumentVault from "./pages/DocumentVault";
 import AdminDocuments from "./pages/AdminDocuments";
+import OfficeCalendar from "./pages/OfficeCalendar";
+import ManagerTasks from "./pages/ManagerTasks";
+import TaskReport from "./pages/TaskReport";
+
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PageLoader from "./components/PageLoader";
 import NotFound from "./NotFound";
@@ -42,7 +47,9 @@ function OfflineBanner() {
           <WifiOff className="w-5 h-5 text-rose-500 animate-pulse" />
         </div>
         <div>
-          <p className="text-sm font-bold tracking-tight">Network Connection Lost</p>
+          <p className="text-sm font-bold tracking-tight">
+            Network Connection Lost
+          </p>
           <p className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mt-0.5">
             Offline Mode Active
           </p>
@@ -55,30 +62,28 @@ function OfflineBanner() {
 export default function App() {
   return (
     <>
-      {/* PROFESSIONAL TOAST CONFIG */}
       <Toaster
         position="top-center"
         toastOptions={{
           duration: 4000,
           style: {
-            background: "#1e293b", // Slate-800
+            background: "#1e293b",
             color: "#fff",
             borderRadius: "12px",
             fontSize: "14px",
             fontWeight: "600",
             padding: "12px 20px",
-            border: "1px solid rgba(255,255,255,0.1)"
+            border: "1px solid rgba(255,255,255,0.1)",
           },
           success: {
             iconTheme: { primary: "#6366f1", secondary: "#fff" },
           },
           error: {
             iconTheme: { primary: "#ef4444", secondary: "#fff" },
-          }
+          },
         }}
       />
 
-      {/* GLOBAL OFFLINE INDICATOR */}
       <OfflineBanner />
 
       <BrowserRouter>
@@ -86,18 +91,113 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Login />} />
 
-            {/* ADMIN ROUTES */}
-            <Route path="/admin" element={<ProtectedRoute role="admin"><Admin /></ProtectedRoute>} />
-            <Route path="/users" element={<ProtectedRoute role="admin"><Users /></ProtectedRoute>} />
-            <Route path="/admin/leaves" element={<ProtectedRoute role="admin"><AdminLeaves /></ProtectedRoute>} />
-            <Route path="/admin/reports" element={<ProtectedRoute role="admin"><LeaveReports /></ProtectedRoute>} />
-            <Route path="/admin/documents" element={<ProtectedRoute role="admin"><AdminDocuments /></ProtectedRoute>} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute role="admin">
+                  <Admin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/users"
+              element={
+                <ProtectedRoute role="admin">
+                  <Users />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/leaves"
+              element={
+                <ProtectedRoute role="admin">
+                  <AdminLeaves />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/reports"
+              element={
+                <ProtectedRoute role="admin">
+                  <LeaveReports />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/documents"
+              element={
+                <ProtectedRoute role="admin">
+                  <AdminDocuments />
+                </ProtectedRoute>
+              }
+            />
 
-            {/* EMPLOYEE ROUTES */}
-            <Route path="/employee" element={<ProtectedRoute role="employee"><Employee /></ProtectedRoute>} />
-            <Route path="/employee/leaves" element={<ProtectedRoute role="employee"><MyLeaves /></ProtectedRoute>} />
-            <Route path="/employee/attendance" element={<ProtectedRoute role="employee"><AttendanceHistory /></ProtectedRoute>} />
-            <Route path="/employee/vault" element={<ProtectedRoute role="employee"><DocumentVault /></ProtectedRoute>} />
+            <Route
+              path="/employee"
+              element={
+                <ProtectedRoute role="employee">
+                  <Employee />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/employee/leaves"
+              element={
+                <ProtectedRoute role="employee">
+                  <MyLeaves />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/employee/attendance"
+              element={
+                <ProtectedRoute role="employee">
+                  <AttendanceHistory />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/employee/tasks"
+              element={
+                <ProtectedRoute role="employee">
+                  <EmployeeTasks />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/employee/vault"
+              element={
+                <ProtectedRoute role="employee">
+                  <DocumentVault />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/manager/tasks"
+              element={
+                <ProtectedRoute>
+                  <ManagerTasks />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/manager/task-report"
+              element={
+                <ProtectedRoute>
+                  <TaskReport />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/calendar"
+              element={
+                <ProtectedRoute>
+                  <OfficeCalendar />
+                </ProtectedRoute>
+              }
+            />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

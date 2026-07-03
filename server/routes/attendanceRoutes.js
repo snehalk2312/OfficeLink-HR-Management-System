@@ -8,6 +8,9 @@ import {
   getMyAttendance,
   getAttendanceFilters
 } from "../controllers/attendanceController.js";
+import {
+  getPresentEmployees
+} from "../controllers/attendanceController.js";
 import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
@@ -20,5 +23,7 @@ router.get("/user/:userId", protect, getUserAttendance);
 
 router.get("/filters", protect, getAttendanceFilters);
 router.get("/me", protect, getMyAttendance);
+
+router.get("/present-employees", protect, getPresentEmployees);
 
 export default router;

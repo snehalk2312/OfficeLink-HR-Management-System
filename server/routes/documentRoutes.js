@@ -8,7 +8,7 @@ import {
   updateDocument,
 } from "../controllers/documentController.js";
 import { protect } from "../middleware/authMiddleware.js";
-import { authorize } from "../middleware/roleMiddleware.js";
+import { authorizeRoles } from "../middleware/roleMiddleware.js";
 import { upload } from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
@@ -21,6 +21,6 @@ router.get("/:id", getDocumentById);
 router.put("/:id", updateDocument);
 router.delete("/:id", deleteDocument);
 
-router.get("/user/:userId", authorize("admin"), getUserDocuments);
+router.get("/user/:userId", authorizeRoles("admin"), getUserDocuments);
 
 export default router;

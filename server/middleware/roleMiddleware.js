@@ -1,8 +1,17 @@
-export const authorize = (...roles) => {
+export const authorizeRoles = (...roles) => {
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ msg: "Access denied" });
+    const userRole = String(req.user?.role || "").trim().toLowerCase();
+    const allowedRoles = roles.map((r) => String(r).trim().toLowerCase());
+
+    if (!userRole || !allowedRoles.includes(userRole)) {
+      return res.status(403).json({
+        msg: "Access denied",
+        userRole,
+        allowedRoles,
+        user: req.user,
+      });
     }
+
     next();
   };
 };

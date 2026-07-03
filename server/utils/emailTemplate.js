@@ -32,3 +32,13 @@ export const buildEmailTemplate = ({
     </div>
   `;
 };
+
+export const forgotPasswordTemplate = (name, tempPassword) => `
+  <div style="font-family: Arial, sans-serif; padding: 20px;">
+    <h2>Hello ${name || "User"},</h2>
+    <p>Your temporary password is:</p>
+    <h3 style="color: #2563eb;">${tempPassword}</h3>
+    <p>Please login and change your password immediately.</p>
+  </div>
+`;
+
